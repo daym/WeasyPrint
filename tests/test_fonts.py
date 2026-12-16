@@ -44,7 +44,9 @@ def test_font_face_harfbuzz_face_lifetime():
     font = Font(pango_font, font_description, 10)
     del context, font_description, pango_font, font_config
     gc.collect()
+    assert 'file_content' not in vars(font)
     font.clean({1: 'a', 2: 'b'}, hinting=False)
+    assert font.file_content
 
 
 @assert_no_logs
